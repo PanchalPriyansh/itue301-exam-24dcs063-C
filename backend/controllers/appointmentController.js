@@ -65,14 +65,16 @@ const bookAppointment = asyncHandler(async (req, res) => {
     data: appointment,
   });
 
-  // Background work AFTER the response: the reminder listener runs on its own
-  // and the patient does not wait for the 2-second SMS simulation.
-  appointmentEvents.emit('appointment-booked', {
+  // Background work AFTER the response: the event is emitted once the 201 has
+  // been sent (requestLogger's 'finish' listener runs first), so the patient
+  // never waits for the 2-second SMS simulation in the reminder listener.
+  const payload = {
     appointmentNo: appointment.appointmentNo,
     doctorName: doctor.name,
     date: toIsoDay(appointment.date),
     timeSlot: appointment.timeSlot,
-  });
+  };
+  res.once('finish', () => appointmentEvents.emit('appointment-booked', payload));
 });
 
 // GET /api/v1/appointments/my  (Patient)
