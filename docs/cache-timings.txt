@@ -1,0 +1,9 @@
+GET /api/v1/doctors - client round-trip times (Node fetch, localhost API, MongoDB Atlas)
+MISS forced by PATCH /api/v1/doctors/:id (cache.del('doctors:all')); HIT = immediate repeat.
+
+MISS: 63.15 ms, 100.58 ms, 41.45 ms   -> average 68.39 ms
+HIT :  1.44 ms,   1.58 ms,  0.94 ms   -> average  1.32 ms
+
+Server-side requestLogger (same requests):
+MISS: 61.80 ms, 99.10 ms, 40.38 ms
+HIT :  0.48 ms,  0.34 ms,  0.31 ms
