@@ -1,7 +1,7 @@
 # MediSlot – Clinic Appointment Booking System
 
 **ITUE301: Advanced Web Development Frameworks – Open-Book Practical Examination (Set B)**
-Roll No: 24DCS063 · Batch: 5CSE1C · CSPIT, CHARUSAT
+Roll No: 24DCS063 · Batch: 5CSE1C · DEPSTAR, CHARUSAT
 
 MediSlot is a full-stack web platform for a multi-speciality clinic. Patients register, book a slot with a doctor (in-person or video), and track the visit from booking to consultation. Doctors move each appointment through its statuses and manage availability. The doctor list is served from an in-memory cache, and SMS reminders run in the background without slowing the API.
 
