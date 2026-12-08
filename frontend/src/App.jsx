@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
@@ -5,8 +6,12 @@ import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
 import BookAppointmentPage from './pages/BookAppointmentPage';
 import MyAppointmentsPage from './pages/MyAppointmentsPage';
-import DoctorPanel from './pages/DoctorPanel';
 import NotFoundPage from './pages/NotFoundPage';
+import Loader from './components/Loader';
+
+// Code-split: the Doctor Panel is only downloaded when a doctor opens /doctor,
+// so patients never pay for it in the main bundle.
+const DoctorPanel = lazy(() => import('./pages/DoctorPanel'));
 
 function App() {
   return (
@@ -35,7 +40,9 @@ function App() {
             path="/doctor"
             element={
               <ProtectedRoute requiredRole="doctor" redirectTo="/my-appointments">
-                <DoctorPanel />
+                <Suspense fallback={<Loader text="Loading doctor tools…" />}>
+                  <DoctorPanel />
+                </Suspense>
               </ProtectedRoute>
             }
           />
