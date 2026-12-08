@@ -1,9 +1,13 @@
-GET /api/v1/doctors - client round-trip times (Node fetch, localhost API, MongoDB Atlas)
-MISS forced by PATCH /api/v1/doctors/:id (cache.del('doctors:all')); HIT = immediate repeat.
+GET /api/v1/doctors - client response times measured with curl (%{time_total})
+Local API on 127.0.0.1:5000, MongoDB Atlas. 08 December 2026.
+Before each MISS the cache was cleared with PATCH /api/v1/doctors/:id (cache.del('doctors:all'));
+each HIT is the request straight after the MISS.
 
-MISS: 63.15 ms, 100.58 ms, 41.45 ms   -> average 68.39 ms
-HIT :  1.44 ms,   1.58 ms,  0.94 ms   -> average  1.32 ms
+Request 1  X-Cache: MISS  77.20 ms
+Request 1  X-Cache: HIT    1.25 ms
+Request 2  X-Cache: MISS  66.16 ms
+Request 2  X-Cache: HIT    1.14 ms
+Request 3  X-Cache: MISS  45.31 ms
+Request 3  X-Cache: HIT   22.26 ms
 
-Server-side requestLogger (same requests):
-MISS: 61.80 ms, 99.10 ms, 40.38 ms
-HIT :  0.48 ms,  0.34 ms,  0.31 ms
+Average MISS: 62.89 ms | Average HIT: 8.22 ms

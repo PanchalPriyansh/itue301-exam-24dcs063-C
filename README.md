@@ -135,16 +135,18 @@ It does not reach Level 3 because the responses contain no hypermedia links (HAT
 
 ## Cache Timing: `GET /api/v1/doctors`
 
-The doctor list is cached with node-cache under the key `doctors:all`, with a 60-second TTL. The `X-Cache` header says `MISS` (read from MongoDB) or `HIT` (served from memory). `PATCH /doctors/:id` calls `cache.del('doctors:all')`, so the next GET is a MISS. These are round-trip times measured on the running API (local server, MongoDB Atlas). Raw values are in [`docs/cache-timings.txt`](docs/cache-timings.txt).
+The doctor list is cached with node-cache under the key `doctors:all`, with a 60-second TTL. The `X-Cache` header says `MISS` (read from MongoDB) or `HIT` (served from memory). `PATCH /doctors/:id` calls `cache.del('doctors:all')`, so the next GET is a MISS.
+
+The times below are client response times measured with `curl` (`%{time_total}`) against the running API (local server, MongoDB Atlas). Before each MISS the cache was cleared with `PATCH /doctors/:id`; each HIT is the request straight after it. Raw values are in [`docs/cache-timings.txt`](docs/cache-timings.txt).
 
 | Request     | X-Cache: MISS (ms) | X-Cache: HIT (ms) |
 | ----------- | ------------------ | ----------------- |
-| 1           | 63.15              | 1.44              |
-| 2           | 100.58             | 1.58              |
-| 3           | 41.45              | 0.94              |
-| **Average** | **68.39**          | **1.32**          |
+| 1           | 77.20              | 1.25              |
+| 2           | 66.16              | 1.14              |
+| 3           | 45.31              | 22.26             |
+| **Average** | **62.89**          | **8.22**          |
 
-A cache HIT was about 50× faster than a MISS, because a HIT is answered from process memory with no network round trip to MongoDB Atlas, while every MISS pays the database query and network latency.
+A cache HIT averaged 8.22 ms against 62.89 ms for a MISS (two of the three HITs took about 1.2 ms, roughly 50× faster; the third was slowed by OS timing noise), because a HIT is answered from process memory with no network round trip to MongoDB Atlas, while every MISS pays for the database query and network latency.
 
 ## Event-Driven Reminder
 
