@@ -1,9 +1,13 @@
 /* Styles that ship only with the lazily-loaded Doctor Panel chunk. */
 .doctor-layout {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 1fr;
   gap: 24px;
-  align-items: start;
+}
+
+.queue-table td:nth-child(2) strong,
+.queue-table td:nth-child(3) strong {
+  white-space: nowrap;
 }
 
 .toggle {
@@ -129,10 +133,11 @@
 
 .availability-list {
   list-style: none;
-  margin: 12px 0 0;
+  margin: 16px 0 0;
   padding: 0;
   display: grid;
-  gap: 4px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
 }
 
 .availability-list li {
@@ -140,8 +145,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
 }
 
 .availability-list strong {
@@ -213,8 +220,3 @@
   cursor: wait;
 }
 
-@media (max-width: 960px) {
-  .doctor-layout {
-    grid-template-columns: 1fr;
-  }
-}

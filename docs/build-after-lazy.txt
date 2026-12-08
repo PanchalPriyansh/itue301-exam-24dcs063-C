@@ -8,9 +8,9 @@ transforming...
 rendering chunks...
 computing gzip size...
 dist/index.html                         0.87 kB │ gzip:  0.47 kB
-dist/assets/DoctorPanel-CtCqBLki.css    2.69 kB │ gzip:  1.00 kB
+dist/assets/DoctorPanel-Dc6iWyyY.css    2.79 kB │ gzip:  1.03 kB
 dist/assets/index-BbBi5u8F.css         16.18 kB │ gzip:  4.22 kB
-dist/assets/DoctorPanel-EO0aN-RB.js     5.82 kB │ gzip:  1.99 kB
-dist/assets/index-Bk0w7Gum.js         285.03 kB │ gzip: 89.58 kB
+dist/assets/DoctorPanel-BGhgUrxe.js     5.82 kB │ gzip:  1.99 kB
+dist/assets/index-BFTNLVsO.js         285.03 kB │ gzip: 89.57 kB
 
-✓ built in 123ms
+✓ built in 135ms
